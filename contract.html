@@ -491,8 +491,6 @@
           <option value="foundation">Foundation — £199/month (in person)</option>
           <option value="core">Core — £299/month (in person)</option>
           <option value="performance">Performance — £419/month (in person)</option>
-          <option value="online">Online — £79/month</option>
-          <option value="online-plus">Online Plus — £129/month</option>
           <option value="foundation-3-month">Foundation 3-Month — £529 upfront, then £199/month (in person)</option>
           <option value="core-3-month">Core 3-Month — £799 upfront, then £299/month (in person)</option>
           <option value="performance-3-month">Performance 3-Month — £1,119 upfront, then £419/month (in person)</option>
@@ -665,10 +663,6 @@ function declineCookies() {
     'Your sessions are a weekly allowance. Sessions not used in a week cannot be carried over to a later week unless your coach agrees.',
     'Your gym access or membership at JD Gyms is separate and is not included in this plan.'
   ];
-  var ONLINE_RULES = [
-    'Your programme, tracking and check-ins are delivered through the coaching app. You need a smartphone and an internet connection.',
-    'Check-ins are submitted through the app each week. A missed check-in is not carried over.'
-  ];
 
   var PLANS = {
     'foundation': {
@@ -688,18 +682,6 @@ function declineCookies() {
       stripe: 'https://buy.stripe.com/aFa9AVaiN6sk8XM3sl9Zm0c',
       includes: ['3 x 1-hour 1-2-1 sessions every week at JD Gyms East Kilbride', 'Full training programme', 'Weekly progress check-in', 'Programme adjusted every week', 'Real-time form and technique coaching'],
       rules: IN_PERSON_RULES
-    },
-    'online': {
-      name: 'Online', type: 'Online Coaching', price: 79,
-      stripe: 'https://buy.stripe.com/5kQcN776B2c40rg3sl9Zm0b',
-      includes: ['Personalised training programme', 'Every workout logged and tracked in the app', 'Weekly check-in with your coach', 'Programme adjusted as you progress'],
-      rules: ONLINE_RULES
-    },
-    'online-plus': {
-      name: 'Online Plus', type: 'Online Coaching', price: 129,
-      stripe: 'https://buy.stripe.com/aFa8wR62xbME2zo2oh9Zm0a',
-      includes: ['Everything in the Online plan', 'Fortnightly 1-2-1 video call with your coach', 'Personalised training programme', 'Every workout logged and tracked in the app', 'Weekly check-in with your coach'],
-      rules: ONLINE_RULES.concat(['Video calls are booked at a time that suits you both.'])
     }
   };
 
@@ -837,7 +819,6 @@ function declineCookies() {
       '14-day cooling-off period: as you are signing up online, you have the legal right to cancel within 14 days of signing without giving a reason, by emailing ' + EMAIL + '. You have asked for your coaching to start straight away, so if you cancel within the 14 days we will refund what you have paid, minus a fair amount for the coaching already provided.'
     ];
     if (p.inPerson) cancel.push('Cancelling a session: you must give at least 24 hours\' notice to cancel or move a session. Sessions cancelled with less notice, or missed, count as used.');
-    else if (p.name === 'Online Plus') cancel.push('Cancelling a video call: a call missed or cancelled with less than 24 hours\' notice counts as used.');
     return [
       ['1. The parties', [
         'This contract is between Charlie Geddes, trading as CG Performance Training ("we", "us", "your coach"), and the client named and signed below ("you").'
